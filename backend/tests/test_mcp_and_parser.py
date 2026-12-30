@@ -38,6 +38,11 @@ async def test_mcp_preserves_existing_artifacts():
     artifacts = await call_mcp_tool("list_existing_qa_artifacts")
     assert "test-cases/User_Login_Test_Cases.md" in artifacts["test_cases"]
     assert "test-scripts/ui/login.spec.ts" in artifacts["test_scripts"]
+    assert any(
+        item["relative_path"] == "test-scripts/pages/LoginPage.ts"
+        and "class LoginPage" in item["content"]
+        for item in artifacts["page_object_sources"]
+    )
     assert "QA_EXEC_20261228_001" in artifacts["execution_archives"]
 
 

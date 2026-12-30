@@ -101,10 +101,22 @@ def list_existing_qa_artifacts() -> dict[str, Any]:
             if entry.is_dir() and entry.name.startswith("QA_EXEC_")
         )
 
+    page_object_sources = []
+    pages_dir = TEST_SCRIPTS_DIR / "pages"
+    if pages_dir.exists():
+        for page_path in sorted(pages_dir.glob("*.ts"))[:8]:
+            page_object_sources.append(
+                {
+                    "relative_path": _rel_posix(page_path),
+                    "content": page_path.read_text(encoding="utf-8")[:12000],
+                }
+            )
+
     return {
         "requirements": _list_files(REQUIREMENTS_DIR),
         "test_cases": _list_files(TEST_CASES_DIR),
         "test_scripts": _list_files(TEST_SCRIPTS_DIR),
+        "page_object_sources": page_object_sources,
         "execution_archives": execution_folders,
         "reports": _list_files(REPORTS_DIR),
     }

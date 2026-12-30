@@ -80,6 +80,12 @@ _EXPECT_TEXT_CONTENT_CHAIN_PATTERN = re.compile(
 _UNSUPPORTED_SELECTOR_PATTERN = re.compile(r"(?<![\w$])(?P<method>\$\$?)(?=\s*\()")
 _SELENIUM_BY_PATTERN = re.compile(r"\bBy\.(?:css|xpath|id|name|className|tagName|linkText|partialLinkText)\b")
 _SCRIPT_IMPORT_PATTERN = re.compile(r"(?:from\s*|import\s*\(\s*)['\"]([^'\"]+)['\"]")
+_PAGE_LOCATOR_ACTION_PATTERN = re.compile(
+    r"(?P<page>(?:this\.)?page)\.(?P<method>"
+    r"fill|type|click|dblclick|check|uncheck|hover|focus|blur|press|"
+    r"selectOption|setInputFiles|tap|dispatchEvent"
+    r")\s*\("
+)
 
 
 class WorkflowEventBus:
@@ -586,7 +592,7 @@ async def _execute_pipeline(
                 extracted_context=extracted_context,
                 cases_list=cases_list,
                 existing_artifacts=existing_artifacts,
-                script_agent_instructions=definitions.get("test-script-generator.agent.md", "")[:7000],
+                script_agent_instructions=definitions.get("test-script-generator.agent.md", ""),
                 llm=llm,
             )
 
@@ -680,7 +686,7 @@ async def _execute_pipeline(
                 extracted_context=extracted_context,
                 cases_list=cases_list,
                 existing_artifacts=existing_artifacts,
-                script_agent_instructions=definitions.get("test-script-generator.agent.md", "")[:7000],
+                script_agent_instructions=definitions.get("test-script-generator.agent.md", ""),
                 llm=llm,
             )
 
@@ -795,7 +801,7 @@ async def _execute_pipeline(
                     extracted_context=extracted_context,
                     cases_list=cases_list,
                     existing_artifacts=existing_artifacts,
-                    script_agent_instructions=definitions.get("test-script-generator.agent.md", "")[:7000],
+                    script_agent_instructions=definitions.get("test-script-generator.agent.md", ""),
                     llm=llm,
                 )
                 await event_bus.emit(
@@ -844,6 +850,127 @@ async def _execute_pipeline(
         metrics["observed_inputs"] = (
             (extracted_context.get("application_observation") or {}).get("inputs") or []
         )
+
+        if exec_raw.get("exit_code") != 0 and _is_repairable_runtime_failure(metrics):
+            await _add_log(
+                run_id,
+                current_key,
+                current_agent,
+                f"Run {qa_execution_id} has automation-specific locator/API failures. "
+                "Attempting one evidence-grounded repair; the original execution archive will be retained.",
+                level="warning",
+            )
+            original_scripts = [dict(item) for item in written_scripts]
+            repaired_scripts = await _repair_runtime_script_bundle(
+                run_code=run.run_code,
+                written_scripts=written_scripts,
+                cases_list=cases_list,
+                app_observation=extracted_context.get("application_observation"),
+                metrics=metrics,
+                script_agent_instructions=definitions.get("test-script-generator.agent.md", ""),
+                llm=llm,
+            )
+            repaired_files = [
+                {
+                    "relative_path": (
+                        item["file_path"][len("test-scripts/") :]
+                        if item["file_path"].startswith("test-scripts/")
+                        else item["file_path"]
+                    ),
+                    "content": item["content"],
+                }
+                for item in repaired_scripts
+                if item["file_role"] in {"page_object", "test_data", "spec"}
+            ]
+            repair_check = await call_mcp_tool(
+                "write_playwright_scripts",
+                {"run_code": run.run_code, "files": repaired_files},
+            )
+            if not repair_check.get("typecheck_passed"):
+                restored = await call_mcp_tool(
+                    "write_playwright_scripts",
+                    {
+                        "run_code": run.run_code,
+                        "files": [
+                            {
+                                "relative_path": (
+                                    item["file_path"][len("test-scripts/") :]
+                                    if item["file_path"].startswith("test-scripts/")
+                                    else item["file_path"]
+                                ),
+                                "content": item["content"],
+                            }
+                            for item in original_scripts
+                            if item["file_role"] in {"page_object", "test_data", "spec"}
+                        ],
+                    },
+                )
+                if not restored.get("typecheck_passed"):
+                    raise RuntimeError(
+                        "Runtime repair failed TypeScript validation and the previously validated scripts "
+                        "could not be restored."
+                    )
+                await _add_log(
+                    run_id,
+                    current_key,
+                    current_agent,
+                    "Runtime repair was rejected because `tsc --noEmit` failed; restored the previously "
+                    "validated scripts and retained the original execution result.",
+                    level="warning",
+                )
+            else:
+                written_scripts = repaired_scripts
+                async with AsyncSessionLocal() as db:
+                    for script in written_scripts:
+                        res = await db.execute(
+                            select(AutomationScript).where(
+                                AutomationScript.run_id == run_id,
+                                AutomationScript.file_path == script["file_path"],
+                            )
+                        )
+                        record = res.scalar_one_or_none()
+                        if record is None:
+                            raise RuntimeError(
+                                f"Cannot persist runtime-repaired script; missing record for {script['file_path']}."
+                            )
+                        record.content = script["content"]
+                        record.typecheck_passed = True
+                    await db.commit()
+
+                retry_raw = await call_mcp_tool(
+                    "execute_playwright_suite",
+                    {"spec_relative_path": spec_rel, "target_url": run.application_url or ""},
+                )
+                retry_execution_id = retry_raw.get("qa_execution_id")
+                if not retry_execution_id:
+                    raise RuntimeError(
+                        "Playwright wrapper did not reserve a retry archive. "
+                        f"stderr={retry_raw.get('stderr', '')}"
+                    )
+                await _add_log(
+                    run_id,
+                    current_key,
+                    current_agent,
+                    f"Typechecked repaired scripts and started retained retry archive {retry_execution_id}.",
+                )
+                retry_evidence = await call_mcp_tool(
+                    "read_execution_evidence",
+                    {"execution_id": retry_execution_id},
+                )
+                retry_metrics = parse_playwright_results(retry_evidence.get("results_json"))
+                retry_metrics["observed_inputs"] = metrics["observed_inputs"]
+                await _add_log(
+                    run_id,
+                    current_key,
+                    current_agent,
+                    f"Runtime repair retry {retry_execution_id} finished with exit code "
+                    f"{retry_raw.get('exit_code')}: {retry_metrics['passed']}/{retry_metrics['total']} passed.",
+                    level="success" if retry_raw.get("exit_code") == 0 else "warning",
+                )
+                exec_raw = retry_raw
+                qa_execution_id = retry_execution_id
+                evidence = retry_evidence
+                metrics = retry_metrics
 
         async with AsyncSessionLocal() as db:
             db.add(
@@ -1140,6 +1267,77 @@ def _repair_page_object_page_references(code: str) -> str:
     return re.sub(r"(?<![\w.])page\.", "this.page.", code)
 
 
+def _repair_page_locator_actions(code: str, locator_names: set[str]) -> str:
+    """Call Locator actions directly instead of passing Locator objects as Page selectors."""
+    replacements: list[tuple[int, int, str]] = []
+
+    for match in _PAGE_LOCATOR_ACTION_PATTERN.finditer(code):
+        open_paren = match.end() - 1
+        args: list[str] = []
+        arg_start = open_paren + 1
+        paren_depth = 1
+        bracket_depth = 0
+        brace_depth = 0
+        quote: str | None = None
+        escaped = False
+        close_paren: int | None = None
+
+        for index in range(arg_start, len(code)):
+            char = code[index]
+            if quote:
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == quote:
+                    quote = None
+                continue
+            if char in {"'", '"', "`"}:
+                quote = char
+            elif char == "(":
+                paren_depth += 1
+            elif char == ")":
+                paren_depth -= 1
+                if paren_depth == 0:
+                    args.append(code[arg_start:index].strip())
+                    close_paren = index
+                    break
+            elif char == "[":
+                bracket_depth += 1
+            elif char == "]":
+                bracket_depth -= 1
+            elif char == "{":
+                brace_depth += 1
+            elif char == "}":
+                brace_depth -= 1
+            elif char == "," and paren_depth == 1 and bracket_depth == 0 and brace_depth == 0:
+                args.append(code[arg_start:index].strip())
+                arg_start = index + 1
+
+        if close_paren is None or not args:
+            continue
+
+        locator = args[0]
+        locator_match = re.fullmatch(
+            r"(?:(?:[A-Za-z_$]\w*)\.)?([A-Za-z_$]\w*)",
+            locator,
+        )
+        if not locator_match or locator_match.group(1) not in locator_names:
+            continue
+
+        method = match.group("method")
+        locator_method = "pressSequentially" if method == "type" else method
+        if method in {"fill", "type"} and len(args) < 2:
+            continue
+        remaining_args = args[1:]
+        replacement = f"{locator}.{locator_method}({', '.join(remaining_args)})"
+        replacements.append((match.start(), close_paren + 1, replacement))
+
+    for start, end, replacement in reversed(replacements):
+        code = code[:start] + replacement + code[end:]
+    return code
+
+
 def _find_unsupported_playwright_methods(code: str) -> list[str]:
     """Return WebdriverIO/Selenium APIs and selector helpers that are not Playwright APIs."""
     unsupported = {match.group("method") for match in _UNSUPPORTED_METHOD_PATTERN.finditer(code)}
@@ -1157,6 +1355,16 @@ def _find_unsupported_playwright_methods(code: str) -> list[str]:
 
 def _repair_made_progress(previous: str, repaired: str) -> bool:
     return re.sub(r"\s+", "", previous) != re.sub(r"\s+", "", repaired)
+
+
+def _validation_error_fingerprint(error: str) -> str:
+    diagnostic_lines = [
+        line for line in error.splitlines() if re.search(r"\berror TS\d+:", line)
+    ]
+    text = "\n".join(diagnostic_lines) if diagnostic_lines else error
+    normalized = re.sub(r"\(\d+\s*,\s*\d+\)", "(#,#)", text)
+    normalized = re.sub(r":\d+:\d+", ":#:#", normalized)
+    return re.sub(r"\s+", " ", normalized).strip()
 
 
 def _extract_pom_interface(pom_code: str) -> str:
@@ -1239,13 +1447,332 @@ def _compact_dom_for_prompt(app_obs: dict[str, Any] | None) -> dict[str, Any] | 
         "title": app_obs.get("title"),
         "final_url": app_obs.get("final_url"),
         "http_status": app_obs.get("http_status"),
+        "forms": app_obs.get("forms") or [],
         "headings": (app_obs.get("headings") or [])[:10],
         "inputs": app_obs.get("inputs") or [],
         "selects": app_obs.get("selects") or [],
         "buttons": app_obs.get("buttons") or [],
         "links": (app_obs.get("links") or [])[:15],
         "alerts": app_obs.get("alerts") or [],
+        "alert_elements": app_obs.get("alert_elements") or [],
+        "visible_text_excerpt": (app_obs.get("visible_text_excerpt") or "")[:4000],
     }
+
+
+def _dom_value(value: Any) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
+
+
+def _parse_ts_string_argument(arguments: str) -> str | None:
+    match = re.match(r"""\s*(['"])(.*?)\1""", arguments, re.DOTALL)
+    if not match:
+        return None
+    return match.group(2).replace(r"\'", "'").replace(r"\"", '"')
+
+
+def _find_near_miss_dom_locators(pom_code: str, app_obs: dict[str, Any] | None) -> list[str]:
+    """Detect generated input selectors that differ only from an observed control's identifier."""
+    if not app_obs:
+        return []
+
+    input_fields = app_obs.get("inputs") or []
+    locators = re.finditer(
+        r"this\.(?P<property>[A-Za-z_$]\w*)\s*=\s*(?:this\.)?page\."
+        r"(?P<method>getByPlaceholder|getByLabel|locator)\((?P<arguments>[^;\n]+)\);",
+        pom_code,
+    )
+    issues: list[str] = []
+    for locator in locators:
+        args = locator.group("arguments")
+        value = _parse_ts_string_argument(args)
+        if not value:
+            continue
+
+        candidates: set[str] = set()
+        if locator.group("method") == "getByPlaceholder":
+            candidates = {
+                str(field.get("placeholder"))
+                for field in input_fields
+                if field.get("placeholder")
+            }
+        elif locator.group("method") == "getByLabel":
+            candidates = {
+                str(candidate)
+                for field in input_fields
+                for candidate in (field.get("labelText"), field.get("ariaLabel"))
+                if candidate
+            }
+        else:
+            attr = re.search(
+                r"""(?:name|id|placeholder|data-test|data-testid)\s*=\s*['"]([^'"]+)['"]""",
+                value,
+            )
+            if not attr:
+                continue
+            attr_name = re.search(r"([\w-]+)\s*=", value)
+            key_map = {
+                "name": "name",
+                "id": "id",
+                "placeholder": "placeholder",
+                "data-test": "dataTest",
+                "data-testid": "dataTestId",
+            }
+            observed_key = key_map.get(attr_name.group(1)) if attr_name else None
+            if observed_key:
+                candidates = {
+                    str(field.get(observed_key))
+                    for field in input_fields
+                    if field.get(observed_key)
+                }
+
+        normalized_target = _dom_value(value if locator.group("method") != "locator" else attr.group(1))
+        near_matches = sorted(
+            candidate
+            for candidate in candidates
+            if _dom_value(candidate) == normalized_target and candidate != (
+                value if locator.group("method") != "locator" else attr.group(1)
+            )
+        )
+        if near_matches:
+            issues.append(
+                f"{locator.group('property')} uses {value!r}, but observed DOM evidence contains "
+                f"{', '.join(repr(item) for item in near_matches)}."
+            )
+    return issues
+
+
+def _generated_bundle_issues(
+    files_payload: list[dict[str, Any]],
+    expected_tc_ids: list[str],
+    app_obs: dict[str, Any] | None,
+) -> dict[str, list[str]]:
+    """Validate cross-file contracts that TypeScript's widened index signatures cannot catch."""
+    issues_by_file: dict[str, list[str]] = {}
+    by_role = {item["file_role"]: item for item in files_payload}
+    pom = by_role.get("page_object")
+    data = by_role.get("test_data")
+    spec = by_role.get("spec")
+
+    for item in files_payload:
+        unsupported = _find_unsupported_playwright_methods(item["content"])
+        if unsupported:
+            issues_by_file.setdefault(item["relative_path"], []).append(
+                "Unsupported Playwright APIs: " + ", ".join(unsupported)
+            )
+
+    if not (pom and data and spec):
+        return issues_by_file
+
+    pom_code = pom["content"]
+    data_code = data["content"]
+    spec_code = spec["content"]
+
+    locator_properties = set(
+        re.findall(r"^\s*readonly\s+([A-Za-z_$]\w*)\s*:\s*Locator\s*;", pom_code, re.MULTILINE)
+    )
+    assigned_properties = set(re.findall(r"\bthis\.([A-Za-z_$]\w*)\s*=", pom_code))
+    missing_assignments = sorted(locator_properties - assigned_properties)
+    if not locator_properties or missing_assignments:
+        detail = (
+            f"Page Object Locator properties are not initialized: {', '.join(missing_assignments)}."
+            if missing_assignments
+            else "Page Object must declare and initialize typed Locator properties."
+        )
+        issues_by_file.setdefault(pom["relative_path"], []).append(detail)
+
+    data_ids = set(
+        re.findall(r"""^\s*['"]?(TC_[A-Z0-9_]+)['"]?\s*:""", data_code, re.MULTILINE)
+    )
+    referenced_ids = set(re.findall(r"\btestData(?:\.|\[\s*['\"])(TC_[A-Z0-9_]+)", spec_code))
+    data_fields_by_id = {
+        case_id: set(re.findall(r"\b([A-Za-z_$]\w*)\s*:", body))
+        for case_id, body in re.findall(
+            r"""['"]?(TC_[A-Z0-9_]+)['"]?\s*:\s*\{([^{}]*)\}""",
+            data_code,
+            re.DOTALL,
+        )
+    }
+    expected_ids = set(expected_tc_ids)
+    if not re.search(r"export\s+const\s+testData\s*=\s*\{", data_code):
+        issues_by_file.setdefault(data["relative_path"], []).append(
+            "Export testData as an inferred object literal (not a widened Record index signature) "
+            "so TypeScript can validate its exact fields."
+        )
+    if not re.search(r"\}\s*as\s+const\s*;?\s*$", data_code.strip()):
+        issues_by_file.setdefault(data["relative_path"], []).append(
+            "End the testData object with `as const` to preserve exact case and field types."
+        )
+    if data_ids != expected_ids:
+        issues_by_file.setdefault(data["relative_path"], []).append(
+            f"Test-data case IDs must exactly match the cases; missing={sorted(expected_ids - data_ids)}, "
+            f"extra={sorted(data_ids - expected_ids)}."
+        )
+    if referenced_ids != expected_ids:
+        issues_by_file.setdefault(spec["relative_path"], []).append(
+            f"Spec test-data references must cover the exact case IDs; "
+            f"missing={sorted(expected_ids - referenced_ids)}, extra={sorted(referenced_ids - expected_ids)}."
+        )
+    invalid_data_fields = sorted(
+        {
+            f"{case_id}.{field}"
+            for case_id, field in re.findall(
+                r"\btestData\.(TC_[A-Z0-9_]+)\.([A-Za-z_$]\w*)",
+                spec_code,
+            )
+            if field not in data_fields_by_id.get(case_id, set())
+        }
+    )
+    if invalid_data_fields:
+        issues_by_file.setdefault(spec["relative_path"], []).append(
+            "Spec references fields absent from the matching test-data entry: "
+            + ", ".join(invalid_data_fields)
+            + "."
+        )
+
+    title_ids = set(
+        re.findall(
+            r"""test(?:\.skip|\.only)?\s*\(\s*['"`](TC_[A-Z0-9_]+)\s*[-–]""",
+            spec_code,
+        )
+    )
+    if title_ids != expected_ids:
+        issues_by_file.setdefault(spec["relative_path"], []).append(
+            f"Spec test titles must preserve the exact case IDs; "
+            f"missing={sorted(expected_ids - title_ids)}, extra={sorted(title_ids - expected_ids)}."
+        )
+
+    locator_issues = _find_near_miss_dom_locators(pom_code, app_obs)
+    if locator_issues:
+        issues_by_file.setdefault(pom["relative_path"], []).extend(locator_issues)
+    return issues_by_file
+
+
+def _is_repairable_runtime_failure(metrics: dict[str, Any]) -> bool:
+    failed = [item for item in metrics.get("test_outcomes", []) if item.get("status") == "failed"]
+    if not failed:
+        return False
+    repairable_patterns = (
+        r"waiting for locator\(",
+        r"strict mode violation",
+        r"(?:is not a function|not a function)",
+        r"unknown engine",
+        r"unsupported.*(?:method|api)",
+    )
+    return all(
+        any(re.search(pattern, str(item.get("error_message") or ""), re.IGNORECASE) for pattern in repairable_patterns)
+        for item in failed
+    )
+
+
+async def _repair_runtime_script_bundle(
+    run_code: str,
+    written_scripts: list[dict[str, Any]],
+    cases_list: list[dict[str, Any]],
+    app_observation: dict[str, Any] | None,
+    metrics: dict[str, Any],
+    script_agent_instructions: str,
+    llm: LLMClient,
+) -> list[dict[str, Any]]:
+    candidate = [dict(item) for item in written_scripts]
+    by_role = {item["file_role"]: item for item in candidate}
+    page_object = by_role.get("page_object")
+    spec = by_role.get("spec")
+    if not page_object or not spec:
+        raise RuntimeError("Runtime repair requires the generated Page Object and spec.")
+
+    failed_outcomes = [
+        {
+            "tc_id": item.get("tc_id"),
+            "title": item.get("title"),
+            "error": str(item.get("error_message") or "")[:1200],
+        }
+        for item in metrics.get("test_outcomes", [])
+        if item.get("status") == "failed"
+    ]
+    dom_context = json.dumps(_compact_dom_for_prompt(app_observation), indent=2)
+    repaired_pom = _extract_ts_code(
+        await llm.generate_text(
+            system_prompt=(
+                "You are repairing a generated Playwright Page Object after a confirmed locator/API runtime failure. "
+                "Use only the supplied observed DOM, preserve the existing typed POM contract, and return the complete "
+                "TypeScript file in one fenced block. Do not edit assertions, requirements, or test data.\n\n"
+                f"Project agent requirements:\n{script_agent_instructions}"
+            ),
+            user_prompt=(
+                f"Workflow: {run_code}\nObserved DOM evidence:\n{dom_context}\n"
+                f"Failed execution evidence:\n{json.dumps(failed_outcomes, indent=2)}\n"
+                f"Current Page Object:\n```typescript\n{page_object['content']}\n```"
+            ),
+        )
+    )
+    if not _repair_made_progress(page_object["content"], repaired_pom):
+        raise RuntimeError("Runtime repair made no progress in the Page Object; the same failure will not be retried.")
+
+    _, current_spec = _sanitize_ts_files(repaired_pom, spec["content"])
+    locator_names = set(
+        re.findall(r"^\s*readonly\s+([A-Za-z_$]\w*)\s*:\s*Locator\s*;", repaired_pom, re.MULTILINE)
+    )
+    api_summary = _extract_pom_interface(repaired_pom)
+    repaired_spec = _extract_ts_code(
+        await llm.generate_text(
+            system_prompt=(
+                "You are repairing a generated Playwright TypeScript spec after a confirmed automation-specific "
+                "runtime failure. Use the supplied Page Object signatures and observed DOM. Preserve every test case "
+                "ID, expected result, assertion meaning, and test-data value. Return the complete file in one fenced block.\n\n"
+                f"Project agent requirements:\n{script_agent_instructions}"
+            ),
+            user_prompt=(
+                f"Workflow: {run_code}\nObserved DOM evidence:\n{dom_context}\n"
+                f"Failed execution evidence:\n{json.dumps(failed_outcomes, indent=2)}\n"
+                f"Test cases:\n{json.dumps(cases_list, indent=2)}\n"
+                f"Page Object API:\n{api_summary}\n"
+                f"Test data (read-only):\n```typescript\n{by_role['test_data']['content']}\n```\n"
+                f"Current spec:\n```typescript\n{current_spec}\n```"
+            ),
+        )
+    )
+    repaired_pom, repaired_spec = _sanitize_ts_files(repaired_pom, repaired_spec)
+    repaired_pom = _repair_page_object_page_references(repaired_pom)
+    repaired_spec = _repair_page_locator_actions(repaired_spec, locator_names)
+
+    page_object["content"] = repaired_pom
+    spec["content"] = repaired_spec
+    for item in candidate:
+        if item["file_role"] == "page_object":
+            item["content"] = _repair_wait_for_exist(item["content"])
+        elif item["file_role"] == "spec":
+            item["content"] = _repair_wait_for_exist(item["content"])
+            item["content"] = _repair_wait_for_assertion_chains(item["content"])
+            item["content"] = _repair_expect_text_content_chains(item["content"])
+
+    original_by_role = {item["file_role"]: item["content"] for item in written_scripts}
+    if not _repair_made_progress(page_object["content"], original_by_role["page_object"]) and not _repair_made_progress(
+        spec["content"], original_by_role["spec"]
+    ):
+        raise RuntimeError("Runtime repair did not change the generated bundle; the same failure will not be retried.")
+
+    bundle_for_validation = [
+        {
+            **item,
+            "relative_path": (
+                item["file_path"][len("test-scripts/") :]
+                if item["file_path"].startswith("test-scripts/")
+                else item["file_path"]
+            ),
+        }
+        for item in candidate
+    ]
+    issues = _generated_bundle_issues(
+        bundle_for_validation,
+        [str(case["tc_id"]) for case in cases_list],
+        app_observation,
+    )
+    if issues:
+        raise RuntimeError(
+            "Runtime repair did not pass generated-bundle validation: "
+            + "; ".join(f"{path}: {messages}" for path, messages in issues.items())
+        )
+    return candidate
 
 
 async def _generate_and_validate_scripts(
@@ -1274,16 +1801,38 @@ async def _generate_and_validate_scripts(
     compact_cases = [
         {
             "tc_id": c["tc_id"],
-            "scenario": c["scenario"],
-            "test_data": c["test_data"],
-            "expected_result": c["expected_result"],
-            "test_type": c["test_type"],
+            "module": c.get("module"),
+            "scenario": c.get("scenario"),
+            "description": c.get("description"),
+            "preconditions": c.get("preconditions"),
+            "steps": c.get("steps"),
+            "test_data": c.get("test_data"),
+            "expected_result": c.get("expected_result"),
+            "test_type": c.get("test_type"),
+            "source": c.get("source"),
         }
-        for c in cases_list[:10]
+        for c in cases_list
     ]
+    if not application_url or not compact_obs:
+        return [], [
+            {
+                "tc_id": str(case["tc_id"]),
+                "reason": "No inspected application DOM is available; UI automation remains blocked until locator evidence is supplied.",
+            }
+            for case in cases_list
+        ]
+
+    existing_page_objects = existing_artifacts.get("page_object_sources") or []
+    existing_pom_context = "\n\n".join(
+        f"Read-only reference `{item.get('relative_path')}`:\n```typescript\n"
+        f"{str(item.get('content') or '')[:5000]}\n```"
+        for item in existing_page_objects[:6]
+    ) or "No existing Page Object source was reported."
     sys_prompt = (
         "You are a Senior Playwright TypeScript Engineer following test-script-generator.agent.md.\n"
         f"Repository script-generator instructions:\n{script_agent_instructions.strip()}\n\n"
+        "Existing Playwright Page Objects are read-only architectural references; do not overwrite or edit them. "
+        "Follow their Page/Locator ownership, constructor, typed method, and assertion patterns.\n"
         "Output ONLY valid TypeScript code inside a single ```typescript code block. No extra prose.\n"
         "Strict Playwright & TypeScript rules:\n"
         "1. In spec files, import ONLY `{ expect, test }` from `'@playwright/test'` — NEVER import `page` from `'@playwright/test'`. Receive `page` via `async ({ page }) => { ... }`.\n"
@@ -1302,7 +1851,18 @@ async def _generate_and_validate_scripts(
         "`addValue` -> `pressSequentially`, `clearValue` -> `clear`, `getText` -> `innerText`, "
         "`getValue` -> `inputValue`, `isDisplayed` -> `isVisible`, `findElement`/`findElements` -> "
         "`locator`/`getByRole`, `sendKeys` -> `fill`/`press`, and `waitForDisplayed` -> "
-        "`waitFor({ state: 'visible' })`."
+        "`waitFor({ state: 'visible' })`.\n"
+        "12. Page selector APIs such as `page.fill(selector, value)` and `page.click(selector)` require a string selector, "
+        "never a Locator. When using a POM Locator, call `pom.usernameInput.fill(value)`, "
+        "`pom.submitButton.click()`, or the corresponding Locator method directly.\n"
+        "13. Use only locator evidence present in the supplied inspected DOM. Do not copy example selectors unless "
+        "the observed DOM contains matching evidence. If a later workflow state has not been inspected, do not guess "
+        "its selectors; preserve the case as blocked/manual-only rather than inventing a locator.\n"
+        "14. Keep test data fields exactly typed from the generated test-data literal. Never assume every case has "
+        "username/password fields, never pass a whole case-data object to a string parameter, and never turn "
+        "descriptions such as 'Valid username' into fabricated credentials.\n"
+        "15. The generated POM is the API contract: call only its actual public methods with their exact signatures. "
+        "Do not replace a POM method call with a different positional argument mapping."
     )
 
     await _add_log(run_id, "generate_scripts", "Test Script Generator", f"Generating Page Object {pom_rel}...")
@@ -1311,27 +1871,14 @@ async def _generate_and_validate_scripts(
         user_prompt=(
             f"Create Playwright Page Object file `{pom_rel}` exporting class `{pom_class}`.\n"
             f"Target URL: {application_url or 'UNSPECIFIED (goto "/")'}\n"
-            f"Observed DOM:\n{json.dumps(compact_obs, indent=2) if compact_obs else 'None (use getByPlaceholder / getByRole / locator)'}\n"
+            f"Observed DOM:\n{json.dumps(compact_obs, indent=2) if compact_obs else 'None; do not invent locators, mark UI cases manual-only.'}\n"
+            f"Existing Page Object examples (read-only):\n{existing_pom_context}\n"
             f"Test cases to support:\n{json.dumps(compact_cases, indent=2)}\n\n"
-            "Follow this exact TypeScript pattern (like existing LoginPage.ts):\n"
-            "```typescript\n"
-            "import { expect, type Locator, type Page } from '@playwright/test';\n\n"
-            f"export class {pom_class} {{\n"
-            "  readonly usernameInput: Locator;\n"
-            "  readonly passwordInput: Locator;\n"
-            "  readonly submitButton: Locator;\n"
-            "  readonly errorAlert: Locator;\n\n"
-            "  constructor(private readonly page: Page) {\n"
-            "    this.usernameInput = page.getByPlaceholder('Username');\n"
-            "    this.passwordInput = page.getByPlaceholder('Password');\n"
-            "    this.submitButton = page.getByRole('button', { name: 'Login' });\n"
-            "    this.errorAlert = page.locator('[data-test=\"error\"]');\n"
-            "  }\n\n"
-            "  async open(): Promise<void> {\n"
-            "    await this.page.goto('/');\n"
-            "  }\n"
-            "}\n"
-            "```"
+            "Follow the existing Page Object structure, but choose each locator only from inspected DOM evidence. "
+            "Do not use a generic selector template. Export the requested class, use typed readonly Locator "
+            "properties initialized in `constructor(private readonly page: Page)`, and implement "
+            "`async open(): Promise<void>` using the target URL. Every locator value must be traceable to the "
+            "observed DOM; if evidence is missing, leave the affected case blocked instead of guessing."
         ),
     )
     pom_code = _extract_ts_code(pom_raw)
@@ -1342,23 +1889,26 @@ async def _generate_and_validate_scripts(
         re.MULTILINE,
     )
     pom_spec_api_summary = (
-        f"Public Locator properties: {', '.join(pom_locators) if pom_locators else 'none'}\n"
-        "Allowed Page Object method: open(): Promise<void>"
+        f"{pom_api_summary}\n"
+        "Use these exact property names and method signatures; do not invent, omit, or reorder arguments."
     )
 
     await _add_log(run_id, "generate_scripts", "Test Script Generator", f"Generating test data module {data_rel}...")
     data_raw = await llm.generate_text(
         system_prompt=sys_prompt,
         user_prompt=(
-            f"Create TypeScript test data file `{data_rel}` exporting "
-            "`export const testData: Record<string, { username: string; password: string }> = { ... };`.\n"
+            f"Create TypeScript test data file `{data_rel}` exporting an exact object literal:\n"
+            "`export const testData = { ... } as const;`\n"
             f"POM API that tests will call:\n{pom_api_summary}\n\n"
             f"Test cases:\n{json.dumps(compact_cases, indent=2)}\n\n"
             "Strict requirements:\n"
             "- Include one entry for every exact `tc_id` shown above; do not rename, omit, or invent IDs.\n"
-            "- Every entry MUST include both `username` and `password` as string fields, even when one value is empty or unused.\n"
-            "- Use an empty string for a credential that the case leaves blank or does not use; preserve all documented credential values.\n"
-            "- Keep `username` and `password` separate; NEVER combine them into one comma-separated string like `'user, pass'`.\n"
+            "- Map each case's `test_data` into separate, semantically named fields only when the source explicitly "
+            "identifies each value. Preserve source text that gives only placeholders or abstract values.\n"
+            "- Never add username/password or other fields merely because another case has them.\n"
+            "- Never invent credentials or concrete values. Values may come from supplied test data or explicit "
+            "observed application text and must remain traceable to that source.\n"
+            "- Preserve exact field types with `as const`; do not widen the object to `Record<string, ...>`.\n"
             "- Keep it self-contained with no imports."
         ),
     )
@@ -1367,8 +1917,8 @@ async def _generate_and_validate_scripts(
     await _add_log(run_id, "generate_scripts", "Test Script Generator", f"Generating Playwright spec {spec_rel}...")
     spec_system_prompt = (
         sys_prompt
-        + "\nFor the spec, do not call any generated Page Object methods other than `open()`; "
-        "interact only through the listed Locator properties and the Playwright `page` fixture."
+        + "\nFor the spec, use generated Page Object methods only when their exact signatures support the case. "
+        "Otherwise use its listed Locator properties and the Playwright `page` fixture."
     )
     spec_raw = await llm.generate_text(
         system_prompt=spec_system_prompt,
@@ -1381,16 +1931,20 @@ async def _generate_and_validate_scripts(
             "- Line 1 MUST be exactly: `import { expect, test } from '@playwright/test';` (NEVER import `page`!)\n"
             f"- `import {{ {pom_class} }} from '{pom_import}';`\n"
             f"- `import {{ testData }} from '{data_import}';`\n"
-            "- For each case, access `testData` with that case's exact `tc_id`; its `username` and `password` fields are always strings.\n"
+            "- For each case, access `testData` with that case's exact `tc_id` and only fields actually present in its typed data object.\n"
+            "- When interacting with a POM Locator, call the Locator directly (for example `await pom.usernameInput.fill(value)`); "
+            "never pass it to `page.fill`, `page.click`, or other Page selector methods, which require selector strings.\n"
             "- Receive `page` from Playwright's test callback: `test('TC_... - ...', async ({ page }) => { ... });`\n"
             f"- Instantiate `const pom = new {pom_class}(page);` and call `await pom.open();`.\n"
             "- NEVER access `pom.page` (it is private). Use `page` directly for `expect(page).toHaveURL(...)` or `page.locator(...)`, or use `pom`'s public Locator properties.\n"
-            "- Do NOT call any Page Object method except `await pom.open()`; use the public Locator properties or `page` fixture for interactions.\n"
+            "- Use Page Object methods when they represent the case action; pass the exact argument names, types, "
+            "and order shown in its API. Otherwise use public Locator properties.\n"
             "- Never call `pom.page` or invent custom Page Object method calls."
         ),
     )
     spec_code = _extract_ts_code(spec_raw)
     pom_code, spec_code = _sanitize_ts_files(pom_code, spec_code)
+    spec_code = _repair_page_locator_actions(spec_code, set(pom_locators))
 
     mapped_ids = [c["tc_id"] for c in compact_cases]
     files_payload = [
@@ -1399,20 +1953,25 @@ async def _generate_and_validate_scripts(
         {"relative_path": spec_rel, "file_role": "spec", "mapped_tc_ids": mapped_ids, "content": spec_code},
     ]
     manual_only: list[dict[str, Any]] = []
-    if not application_url:
-        manual_only = [
-            {"tc_id": c["tc_id"], "reason": "Generated from requirements only; live DOM selectors pending application URL."}
-            for c in cases_list[10:]
-        ]
 
     # Repair known framework leakage before writing, then validate each generated file and the project.
     # Never leave uncompiled scripts on disk if validation fails permanently.
     write_res: dict[str, Any] = {}
+    seen_validation_errors: set[str] = set()
     try:
         for attempt in range(3):
             files_payload[0]["content"], files_payload[2]["content"] = _sanitize_ts_files(
                 files_payload[0]["content"],
                 files_payload[2]["content"],
+            )
+            pom_locators = re.findall(
+                r"^\s*readonly\s+([a-zA-Z_]\w*)\s*:\s*Locator\s*;",
+                files_payload[0]["content"],
+                re.MULTILINE,
+            )
+            files_payload[2]["content"] = _repair_page_locator_actions(
+                files_payload[2]["content"],
+                set(pom_locators),
             )
             repairs_applied: list[str] = []
             for file_item in files_payload:
@@ -1434,14 +1993,15 @@ async def _generate_and_validate_scripts(
                     + ".",
                 )
 
-            unsupported_by_file = {
-                item["relative_path"]: _find_unsupported_playwright_methods(item["content"])
-                for item in files_payload
-            }
-            unsupported_by_file = {path: names for path, names in unsupported_by_file.items() if names}
-            if unsupported_by_file:
-                tsc_err = "Unsupported non-Playwright APIs detected before TypeScript validation:\n" + "\n".join(
-                    f"{path}: {', '.join(names)}" for path, names in unsupported_by_file.items()
+            validation_issues = _generated_bundle_issues(
+                files_payload,
+                mapped_ids,
+                extracted_context.get("application_observation"),
+            )
+            if validation_issues:
+                tsc_err = "Generated bundle preflight validation failed:\n" + "\n".join(
+                    f"{path}: {'; '.join(messages)}"
+                    for path, messages in validation_issues.items()
                 )
                 write_res = {"typecheck_passed": False}
             else:
@@ -1461,11 +2021,18 @@ async def _generate_and_validate_scripts(
                 f"Script validation attempt {attempt + 1} failed; repairing the affected generated file:\n{tsc_err[:500]}",
                 level="warning",
             )
+            fingerprint = _validation_error_fingerprint(tsc_err)
+            if fingerprint in seen_validation_errors:
+                raise RuntimeError(
+                    "Generated script repair repeated the same validation error; "
+                    f"the unchanged failure will not be retried: {tsc_err[:800]}"
+                )
+            seen_validation_errors.add(fingerprint)
             if attempt == 2:
                 raise RuntimeError(f"Generated Playwright TypeScript failed `tsc --noEmit`: {tsc_err[:800]}")
 
             pom_api_summary = _extract_pom_interface(files_payload[0]["content"])
-            target_paths = set(unsupported_by_file)
+            target_paths = set(validation_issues)
             if not target_paths:
                 target_paths = {
                     item["relative_path"]
@@ -1491,6 +2058,9 @@ async def _generate_and_validate_scripts(
                             "Never use WebdriverIO or Selenium APIs. For existence waits use "
                             "`locator.waitFor({ state: 'attached' })`; for visibility waits use "
                             "`locator.waitFor({ state: 'visible' })` or `expect(locator).toBeVisible()`. "
+                            "Playwright Page selector methods like `page.fill(selector, value)` and "
+                            "`page.click(selector)` take selector strings, never Locator objects; use "
+                            "`locator.fill(value)` or `locator.click()` for POM Locator properties. "
                             "Never chain a matcher onto `locator.waitFor()`; it returns `Promise<void>`. "
                             "Use `await expect(locator).toHaveText(value)`, not `expect(locator).textContent().toBe(value)`. "
                             "Within a Page Object use `this.page`, not an unbound `page`.\n\n"
@@ -1512,12 +2082,28 @@ async def _generate_and_validate_scripts(
                     repaired_content = _repair_expect_text_content_chains(repaired_content)
                     if file_item["file_role"] == "page_object":
                         repaired_content = _repair_page_object_page_references(repaired_content)
+                    elif file_item["file_role"] == "spec":
+                        repaired_content = _repair_page_locator_actions(
+                            repaired_content,
+                            set(pom_locators),
+                        )
                     if not _repair_made_progress(previous_content, repaired_content):
                         raise RuntimeError(
                             f"Generator made no progress repairing {file_item['relative_path']}; "
                             "the same invalid TypeScript will not be retried."
                         )
                     file_item["content"] = repaired_content
+            pom_code = files_payload[0]["content"]
+            pom_api_summary = _extract_pom_interface(pom_code)
+            pom_locators = re.findall(
+                r"^\s*readonly\s+([a-zA-Z_]\w*)\s*:\s*Locator\s*;",
+                pom_code,
+                re.MULTILINE,
+            )
+            pom_spec_api_summary = (
+                f"{pom_api_summary}\n"
+                "Use these exact property names and method signatures; do not invent, omit, or reorder arguments."
+            )
     except Exception:
         await call_mcp_tool(
             "delete_playwright_scripts",

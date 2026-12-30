@@ -123,6 +123,18 @@ async function main() {
         .map((el) => clean(el.textContent))
         .filter(Boolean)
         .slice(0, 10);
+      const alertElements = Array.from(
+        document.querySelectorAll('[role="alert"], .error, .alert, [data-test="error"]'),
+      )
+        .map((el) => ({
+          text: clean(el.textContent),
+          role: el.getAttribute("role") || null,
+          id: el.id || null,
+          dataTest: el.getAttribute("data-test") || null,
+          dataTestId: el.getAttribute("data-testid") || null,
+        }))
+        .filter((el) => el.text)
+        .slice(0, 10);
 
       return {
         title: document.title || "",
@@ -133,6 +145,7 @@ async function main() {
         buttons,
         links,
         alerts,
+        alert_elements: alertElements,
         visible_text_excerpt: (document.body?.innerText || "").slice(0, 4000),
       };
     });

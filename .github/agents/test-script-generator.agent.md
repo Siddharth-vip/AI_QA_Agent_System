@@ -100,6 +100,17 @@ Use the matching Playwright behavior instead:
 
 Generated files must be checked for unsupported framework APIs before they are written and must pass `npx tsc --noEmit` before generation is reported as successful.
 
+### Evidence-Grounded Generation and Validation
+
+1. Treat the inspected DOM as the source of truth for locators. Use observed placeholders, labels, accessible names, IDs, `data-test`/`data-testid` values, and visible text. Do not copy example selectors unless they appear in the supplied observation.
+2. The initial DOM snapshot may not include later workflow states. Do not guess selectors for unobserved states; identify those test cases as blocked/manual-only until the required state can be inspected.
+3. Use the existing Page Object Model as the architectural contract. Read its public Locator properties and method signatures, preserve its constructor/ownership pattern, and never call a POM method with guessed arguments or use `pom.page` when the page is private.
+4. Preserve each test case's exact ID and map only fields present in that case's test data. Do not assume every test has `username` and `password`, pass an entire test-data object where a string is expected, or invent concrete values from labels such as “valid username”.
+5. Keep test data as a narrowly typed object literal (for example `export const testData = { ... } as const`) so TypeScript checks exact case IDs and field names. Avoid widened `Record<string, ...>` types that hide misspelled or missing fields.
+6. Validate the complete generated bundle before writing it: supported Playwright APIs, observed locator evidence, Page Object property initialization, exact test-case IDs, and test-data references. Then run the project's `npx tsc --noEmit` check. Do not execute a bundle that failed either validation.
+7. On validation failure, repair the affected file using the exact diagnostic and current POM/data contract. Record prior errors and corrections; if the same error recurs or the repair makes no progress, stop and surface the error rather than repeating the same attempt.
+8. After execution, automatically retry only clearly automation-specific failures (such as an observed locator mismatch or strict-mode ambiguity). Preserve the expected results and test data; never “repair” a test by weakening assertions or changing requirements. Do not auto-retry assertion mismatches, application failures, or environment/network failures as if they were script defects. Typecheck a repaired bundle before retrying execution, and retain every execution attempt's original evidence.
+
 # Supported Input Workflows
 
 The agent must support two independent input workflows.

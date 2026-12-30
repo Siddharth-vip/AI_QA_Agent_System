@@ -1,0 +1,80 @@
+[
+  {
+    "tc_id": "TC_LOGIN_001",
+    "module": "Login",
+    "scenario": "Valid login credentials",
+    "description": "Test that a user can log in successfully with valid credentials.",
+    "preconditions": "The user is on the login page with valid credentials.",
+    "steps": "1. Enter valid username and password.\n2. Click the login button.",
+    "test_data": "Valid username, valid password",
+    "expected_result": "The user is redirected to the product inventory.",
+    "priority": "High",
+    "test_type": "Positive, Functional",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_002",
+    "module": "Login",
+    "scenario": "Invalid login credentials",
+    "description": "Test that a user is rejected with an error when logging in with invalid credentials.",
+    "preconditions": "The user is on the login page with invalid credentials.",
+    "steps": "1. Enter invalid username and password.\n2. Click the login button.",
+    "test_data": "Invalid username, invalid password",
+    "expected_result": "An error message is displayed on the login page.",
+    "priority": "High",
+    "test_type": "Negative, Validation",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_003",
+    "module": "Login",
+    "scenario": "Empty username or password",
+    "description": "Test that a user is rejected with an error when logging in with empty username or password.",
+    "preconditions": "The user is on the login page with empty username or password.",
+    "steps": "1. Enter empty username and password.\n2. Click the login button.",
+    "test_data": "Empty username, empty password",
+    "expected_result": "An error message is displayed on the login page.",
+    "priority": "Medium",
+    "test_type": "Negative, Validation",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_004",
+    "module": "Login",
+    "scenario": "Boundary value: valid username with empty password",
+    "description": "Test that a user is rejected with an error when logging in with a valid username and empty password.",
+    "preconditions": "The user is on the login page with a valid username and empty password.",
+    "steps": "1. Enter valid username and empty password.\n2. Click the login button.",
+    "test_data": "Valid username, empty password",
+    "expected_result": "An error message is displayed on the login page.",
+    "priority": "Medium",
+    "test_type": "Boundary Value, Validation",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_005",
+    "module": "Login",
+    "scenario": "Product inventory display",
+    "description": "Test that the product inventory is displayed correctly after a successful login.",
+    "preconditions": "The user is on the product inventory page after a successful login.",
+    "steps": "1. Verify the product inventory is displayed correctly.",
+    "test_data": "None",
+    "expected_result": "The product inventory is displayed correctly.",
+    "priority": "Medium",
+    "test_type": "Functional",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_006",
+    "module": "Login",
+    "scenario": "Cart contents display",
+    "description": "Test that the cart contents are displayed correctly after a successful login.",
+    "preconditions": "The user is on the cart page after a successful login.",
+    "steps": "1. Verify the cart contents are displayed correctly.",
+    "test_data": "None",
+    "expected_result": "The cart contents are displayed correctly.",
+    "priority": "Medium",
+    "test_type": "Functional",
+    "source": "Both"
+  }
+]

@@ -1,0 +1,429 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "ui/login_wf_20261230_085939_03ab.spec.ts"
+    ],
+    "configFile": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\playwright.config.ts",
+    "rootDir": "C:/TechNg/Projects/AI_QA_Agent_System/test-scripts/ui",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\verify-qa-execution.cjs",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/TechNg/Projects/AI_QA_Agent_System/test-results/QA_EXEC_20261230_002/test-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/TechNg/Projects/AI_QA_Agent_System/test-scripts/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_002\\test-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "name": "",
+        "testDir": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui",
+        "snapshotDir": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://www.saucedemo.com/",
+          "browserName": "chromium",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_002\\playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_002\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 9,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "login_wf_20261230_085939_03ab.spec.ts",
+      "file": "login_wf_20261230_085939_03ab.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_LOGIN_001 - Valid login credentials",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9852,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected: \u001b[32m\"https://www.saucedemo.com/\u001b[7mproduct-inventory\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"https://www.saucedemo.com/\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://www.saucedemo.com/\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected: \u001b[32m\"https://www.saucedemo.com/\u001b[7mproduct-inventory\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"https://www.saucedemo.com/\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://www.saucedemo.com/\"\u001b[22m\n\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts:13:22",
+                    "location": {
+                      "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts",
+                      "column": 22,
+                      "line": 13
+                    },
+                    "snippet": " \u001b[90m 11 |\u001b[39m   \u001b[36mawait\u001b[39m pom\u001b[33m.\u001b[39msubmitButton\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 12 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 13 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[32m'/product-inventory'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 14 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 15 |\u001b[39m\n \u001b[90m 16 |\u001b[39m test(\u001b[32m'TC_LOGIN_002 - Invalid login credentials'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts",
+                        "column": 22,
+                        "line": 13
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected: \u001b[32m\"https://www.saucedemo.com/\u001b[7mproduct-inventory\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"https://www.saucedemo.com/\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://www.saucedemo.com/\"\u001b[22m\n\n\n  11 |   await pom.submitButton.click();\n  12 |\n> 13 |   await expect(page).toHaveURL('/product-inventory');\n     |                      ^\n  14 | });\n  15 |\n  16 | test('TC_LOGIN_002 - Invalid login credentials', async ({ page }) => {\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts:13:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T09:06:42.888Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_002\\test-output\\login_wf_20261230_085939_0-3bcbc-1---Valid-login-credentials\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_002\\test-output\\login_wf_20261230_085939_0-3bcbc-1---Valid-login-credentials\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts",
+                    "column": 22,
+                    "line": 13
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "74eed84ffef0a76c17f4-d7af0b88240cf41c8668",
+          "file": "login_wf_20261230_085939_03ab.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_002 - Invalid login credentials",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4846,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T09:06:42.946Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "74eed84ffef0a76c17f4-65fa1f7c455fca7e77fc",
+          "file": "login_wf_20261230_085939_03ab.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_003 - Empty username or password",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 4839,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T09:06:42.903Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "74eed84ffef0a76c17f4-322a1098f7348457fa7f",
+          "file": "login_wf_20261230_085939_03ab.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_004 - Boundary value: valid username with empty password",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 4787,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T09:06:42.947Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "74eed84ffef0a76c17f4-ddffd7d5f5af67a46076",
+          "file": "login_wf_20261230_085939_03ab.spec.ts",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_005 - Product inventory display",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 4,
+                  "status": "failed",
+                  "duration": 9857,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=\"Product Inventory\"')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('text=\"Product Inventory\"') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=\"Product Inventory\"')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=\"Product Inventory\"')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('text=\"Product Inventory\"') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=\"Product Inventory\"')\u001b[22m\n\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts:57:58",
+                    "location": {
+                      "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts",
+                      "column": 58,
+                      "line": 57
+                    },
+                    "snippet": " \u001b[90m 55 |\u001b[39m   \u001b[36mawait\u001b[39m pom\u001b[33m.\u001b[39msubmitButton\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 56 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 57 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'text=\"Product Inventory\"'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 58 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 59 |\u001b[39m\n \u001b[90m 60 |\u001b[39m test(\u001b[32m'TC_LOGIN_006 - Cart contents display'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts",
+                        "column": 58,
+                        "line": 57
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=\"Product Inventory\"')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('text=\"Product Inventory\"') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=\"Product Inventory\"')\u001b[22m\n\n\n  55 |   await pom.submitButton.click();\n  56 |\n> 57 |   await expect(page.locator('text=\"Product Inventory\"')).toBeVisible();\n     |                                                          ^\n  58 | });\n  59 |\n  60 | test('TC_LOGIN_006 - Cart contents display', async ({ page }) => {\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts:57:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T09:06:42.943Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_002\\test-output\\login_wf_20261230_085939_0-f0a8b---Product-inventory-display\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_002\\test-output\\login_wf_20261230_085939_0-f0a8b---Product-inventory-display\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts",
+                    "column": 58,
+                    "line": 57
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "74eed84ffef0a76c17f4-aba8680bf7b50f07f9ea",
+          "file": "login_wf_20261230_085939_03ab.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_006 - Cart contents display",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 5,
+                  "status": "failed",
+                  "duration": 9842,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=\"Cart Contents\"')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('text=\"Cart Contents\"') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=\"Cart Contents\"')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=\"Cart Contents\"')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('text=\"Cart Contents\"') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=\"Cart Contents\"')\u001b[22m\n\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts:68:54",
+                    "location": {
+                      "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts",
+                      "column": 54,
+                      "line": 68
+                    },
+                    "snippet": " \u001b[90m 66 |\u001b[39m   \u001b[36mawait\u001b[39m pom\u001b[33m.\u001b[39msubmitButton\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 68 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'text=\"Cart Contents\"'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 69 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 70 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts",
+                        "column": 54,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('text=\"Cart Contents\"')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" locator('text=\"Cart Contents\"') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('text=\"Cart Contents\"')\u001b[22m\n\n\n  66 |   await pom.submitButton.click();\n  67 |\n> 68 |   await expect(page.locator('text=\"Cart Contents\"')).toBeVisible();\n     |                                                      ^\n  69 | });\n  70 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts:68:54"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T09:06:42.962Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_002\\test-output\\login_wf_20261230_085939_0-cb4f4-006---Cart-contents-display\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_002\\test-output\\login_wf_20261230_085939_0-cb4f4-006---Cart-contents-display\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_085939_03ab.spec.ts",
+                    "column": 54,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "74eed84ffef0a76c17f4-be25564db49261152fa8",
+          "file": "login_wf_20261230_085939_03ab.spec.ts",
+          "line": 60,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T09:06:41.500Z",
+    "duration": 12353.702,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}
