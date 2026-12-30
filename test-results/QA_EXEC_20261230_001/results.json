@@ -1,0 +1,494 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "ui/login_wf_20261230_051810_db2f.spec.ts"
+    ],
+    "configFile": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\playwright.config.ts",
+    "rootDir": "C:/TechNg/Projects/AI_QA_Agent_System/test-scripts/ui",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\verify-qa-execution.cjs",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/TechNg/Projects/AI_QA_Agent_System/test-results/QA_EXEC_20261230_001/test-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/TechNg/Projects/AI_QA_Agent_System/test-scripts/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "name": "",
+        "testDir": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui",
+        "snapshotDir": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://www.saucedemo.com",
+          "browserName": "chromium",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 9,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "login_wf_20261230_051810_db2f.spec.ts",
+      "file": "login_wf_20261230_051810_db2f.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_LOGIN_001 - Accessing the login page",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4245,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected: \u001b[32m\"https://www.saucedemo.com/login\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected: \u001b[32m\"https://www.saucedemo.com/login\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts:9:16",
+                    "location": {
+                      "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts",
+                      "column": 16,
+                      "line": 9
+                    },
+                    "snippet": " \u001b[90m  7 |\u001b[39m   \u001b[36mawait\u001b[39m pom\u001b[33m.\u001b[39mopen()\u001b[33m;\u001b[39m\n \u001b[90m  8 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  9 |\u001b[39m   expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[32m'/login'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 10 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m\n \u001b[90m 12 |\u001b[39m test(\u001b[32m'TC_LOGIN_002 - Valid login credentials'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts",
+                        "column": 16,
+                        "line": 9
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected: \u001b[32m\"https://www.saucedemo.com/login\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\n\n   7 |   await pom.open();\n   8 |\n>  9 |   expect(page).toHaveURL('/login');\n     |                ^\n  10 | });\n  11 |\n  12 | test('TC_LOGIN_002 - Valid login credentials', async ({ page }) => {\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts:9:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T05:34:18.640Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_d-c17aa----Accessing-the-login-page\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_d-c17aa----Accessing-the-login-page\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts",
+                    "column": 16,
+                    "line": 9
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c767d41e3d9a4d77f76-6d884d98eba523563c22",
+          "file": "login_wf_20261230_051810_db2f.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_002 - Valid login credentials",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "timedOut",
+                  "duration": 30130,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts",
+                        "column": 14,
+                        "line": 16
+                      },
+                      "message": "Error: page.type: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"username\"]')\u001b[22m\n\n\n  14 |   await pom.open();\n  15 |\n> 16 |   await page.type('input[name=\"username\"]', testData.TC_LOGIN_002.username);\n     |              ^\n  17 |   await page.type('input[name=\"password\"]', testData.TC_LOGIN_002.password);\n  18 |   await page.click('button[type=\"submit\"]');\n  19 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts:16:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T05:34:18.647Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_d-c6536-2---Valid-login-credentials\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_d-c6536-2---Valid-login-credentials\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c767d41e3d9a4d77f76-47663e35aeb846415c38",
+          "file": "login_wf_20261230_051810_db2f.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_003 - Invalid login credentials",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "timedOut",
+                  "duration": 30124,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts",
+                        "column": 14,
+                        "line": 27
+                      },
+                      "message": "Error: page.type: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"username\"]')\u001b[22m\n\n\n  25 |   await pom.open();\n  26 |\n> 27 |   await page.type('input[name=\"username\"]', testData.TC_LOGIN_003.username);\n     |              ^\n  28 |   await page.type('input[name=\"password\"]', testData.TC_LOGIN_003.password);\n  29 |   await page.click('button[type=\"submit\"]');\n  30 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts:27:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T05:34:18.633Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_d-60452---Invalid-login-credentials\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_d-60452---Invalid-login-credentials\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c767d41e3d9a4d77f76-9e3aa60c6630f8e4c182",
+          "file": "login_wf_20261230_051810_db2f.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_004 - Empty username",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "timedOut",
+                  "duration": 30109,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts",
+                        "column": 14,
+                        "line": 38
+                      },
+                      "message": "Error: page.type: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"username\"]')\u001b[22m\n\n\n  36 |   await pom.open();\n  37 |\n> 38 |   await page.type('input[name=\"username\"]', '');\n     |              ^\n  39 |   await page.type('input[name=\"password\"]', testData.TC_LOGIN_004.password);\n  40 |   await page.click('button[type=\"submit\"]');\n  41 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts:38:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T05:34:18.654Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_db2f-TC-LOGIN-004---Empty-username\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_db2f-TC-LOGIN-004---Empty-username\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c767d41e3d9a4d77f76-bfc903c9985bbc0600f7",
+          "file": "login_wf_20261230_051810_db2f.spec.ts",
+          "line": 34,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_005 - Empty password",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 4,
+                  "status": "timedOut",
+                  "duration": 30131,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts",
+                        "column": 14,
+                        "line": 49
+                      },
+                      "message": "Error: page.type: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"username\"]')\u001b[22m\n\n\n  47 |   await pom.open();\n  48 |\n> 49 |   await page.type('input[name=\"username\"]', testData.TC_LOGIN_005.username);\n     |              ^\n  50 |   await page.type('input[name=\"password\"]', '');\n  51 |   await page.click('button[type=\"submit\"]');\n  52 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts:49:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T05:34:18.689Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_db2f-TC-LOGIN-005---Empty-password\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_db2f-TC-LOGIN-005---Empty-password\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c767d41e3d9a4d77f76-e8e0784b9ce123cc65b4",
+          "file": "login_wf_20261230_051810_db2f.spec.ts",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_006 - Locked out user",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 5,
+                  "status": "timedOut",
+                  "duration": 30160,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts",
+                        "column": 14,
+                        "line": 60
+                      },
+                      "message": "Error: page.type: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"username\"]')\u001b[22m\n\n\n  58 |   await pom.open();\n  59 |\n> 60 |   await page.type('input[name=\"username\"]', testData.TC_LOGIN_006.username);\n     |              ^\n  61 |   await page.type('input[name=\"password\"]', testData.TC_LOGIN_006.password);\n  62 |   await page.click('button[type=\"submit\"]');\n  63 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261230_051810_db2f.spec.ts:60:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T05:34:18.649Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_db2f-TC-LOGIN-006---Locked-out-user\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261230_001\\test-output\\login_wf_20261230_051810_db2f-TC-LOGIN-006---Locked-out-user\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1c767d41e3d9a4d77f76-b22137b7c8c3cea50cd2",
+          "file": "login_wf_20261230_051810_db2f.spec.ts",
+          "line": 56,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T05:34:17.931Z",
+    "duration": 31500.933,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

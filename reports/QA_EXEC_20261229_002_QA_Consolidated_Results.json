@@ -1,0 +1,217 @@
+{
+  "execution_id": "QA_EXEC_20261229_002",
+  "workflow_run_code": "WF_20261229_071652_C9C7",
+  "execution_date": "2026-12-29T08:31:07.010098+00:00",
+  "project": "AI_QA_Agent_System",
+  "input_details": {
+    "requirements_file": "WF_20261229_064658_32F4_SauceDemo_Sample_Requirements.pdf",
+    "application_url": "https://www.saucedemo.com",
+    "testing_mode": "both"
+  },
+  "workflow_status": "completed",
+  "stages": {
+    "test_case_generation": {
+      "status": "completed",
+      "total_test_cases": 8,
+      "output_files": [
+        "test-cases/Login_WF_20261229_071652_C9C7_Test_Cases.md"
+      ],
+      "modules_covered": [
+        "Cart",
+        "Checkout",
+        "Login"
+      ]
+    },
+    "automation_generation": {
+      "status": "completed",
+      "scripts_generated": [
+        "test-scripts/pages/Login_WF_20261229_071652_C9C7Page.ts",
+        "test-scripts/test-data/login_wf_20261229_071652_c9c7Data.ts",
+        "test-scripts/ui/login_wf_20261229_071652_c9c7.spec.ts"
+      ],
+      "manual_only_cases": []
+    },
+    "test_execution": {
+      "status": "completed",
+      "total": 8,
+      "passed": 0,
+      "failed": 8,
+      "skipped": 0,
+      "flaky": 0,
+      "pass_rate": 0.0,
+      "duration_seconds": 33.76,
+      "results_file": "test-results/QA_EXEC_20261229_002/results.json",
+      "html_report": "test-results/QA_EXEC_20261229_002/playwright-report/index.html",
+      "evidence_files": [
+        "test-results/QA_EXEC_20261229_002/execution.json",
+        "test-results/QA_EXEC_20261229_002/results.json",
+        "test-results/QA_EXEC_20261229_002/test-output/.last-run.json",
+        "test-results/QA_EXEC_20261229_002/playwright-report/index.html",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-3dc42-ing-a-product-from-the-cart/error-context.md",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-3dc42-ing-a-product-from-the-cart/trace.zip",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-70362-1---Valid-login-credentials/error-context.md",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-70362-1---Valid-login-credentials/trace.zip",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-a2389--Valid-checkout-information/error-context.md",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-a2389--Valid-checkout-information/trace.zip",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-b15c2-dding-a-product-to-the-cart/error-context.md",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-b15c2-dding-a-product-to-the-cart/trace.zip",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-c4b04-als-with-special-characters/error-context.md",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-c4b04-als-with-special-characters/trace.zip",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-e623c-nvalid-checkout-information/error-context.md",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-e623c-nvalid-checkout-information/trace.zip",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-fb12f-als-with-special-characters/error-context.md",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-fb12f-als-with-special-characters/trace.zip",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-fd5d3---Invalid-login-credentials/error-context.md",
+        "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-fd5d3---Invalid-login-credentials/trace.zip"
+      ]
+    },
+    "test_analysis": {
+      "status": "completed",
+      "analysis_report": "reports/QA_EXEC_20261229_002_Test_Analysis_Report.md",
+      "confirmed_defects": [],
+      "suspected_defects": [],
+      "automation_issues": [],
+      "coverage_gaps": [],
+      "recommendations": [
+        "Generate locators from the inspected DOM and navigate to the correct page before field interaction."
+      ],
+      "execution_failures": [
+        {
+          "tc_id": "TC_LOGIN_001",
+          "title": "TC_LOGIN_001 - Valid login credentials",
+          "classification": "Locator issue",
+          "observed_issue": "Test timeout of 30000ms exceeded. Error: locator.fill: Test timeout of 30000ms exceeded. Call log: - waiting for locator('input[name=\"username\"]') 7 | await pom.open(); 8 | > 9 | await page.locator('input[name=\"username\"]').fill(testData.TC_LOGIN_001.username); | ^ 10 | await page.locator('input[name=\"password\"]').fill(testData.TC_LOGIN_001.password); 11 | await page.locator('button[type=\"submit\"]",
+          "root_cause": "Generated selector input[name='username'] does not match inspected input names: login-button, password, user-name.",
+          "confidence": "High",
+          "recommended_action": "Generate locators from the inspected DOM and navigate to the page containing each field."
+        },
+        {
+          "tc_id": "TC_LOGIN_002",
+          "title": "TC_LOGIN_002 - Invalid login credentials",
+          "classification": "Locator issue",
+          "observed_issue": "Test timeout of 30000ms exceeded. Error: locator.fill: Test timeout of 30000ms exceeded. Call log: - waiting for locator('input[name=\"username\"]') 18 | await pom.open(); 19 | > 20 | await page.locator('input[name=\"username\"]').fill(testData.TC_LOGIN_002.username); | ^ 21 | await page.locator('input[name=\"password\"]').fill(testData.TC_LOGIN_002.password); 22 | await page.locator('button[type=\"submi",
+          "root_cause": "Generated selector input[name='username'] does not match inspected input names: login-button, password, user-name.",
+          "confidence": "High",
+          "recommended_action": "Generate locators from the inspected DOM and navigate to the page containing each field."
+        },
+        {
+          "tc_id": "TC_LOGIN_003",
+          "title": "TC_LOGIN_003 - Valid login credentials with special characters",
+          "classification": "Locator issue",
+          "observed_issue": "Test timeout of 30000ms exceeded. Error: locator.fill: Test timeout of 30000ms exceeded. Call log: - waiting for locator('input[name=\"username\"]') 29 | await pom.open(); 30 | > 31 | await page.locator('input[name=\"username\"]').fill(testData.TC_LOGIN_003.username); | ^ 32 | await page.locator('input[name=\"password\"]').fill(testData.TC_LOGIN_003.password); 33 | await page.locator('button[type=\"submi",
+          "root_cause": "Generated selector input[name='username'] does not match inspected input names: login-button, password, user-name.",
+          "confidence": "High",
+          "recommended_action": "Generate locators from the inspected DOM and navigate to the page containing each field."
+        },
+        {
+          "tc_id": "TC_LOGIN_004",
+          "title": "TC_LOGIN_004 - Invalid login credentials with special characters",
+          "classification": "Locator issue",
+          "observed_issue": "Test timeout of 30000ms exceeded. Error: locator.fill: Test timeout of 30000ms exceeded. Call log: - waiting for locator('input[name=\"username\"]') 40 | await pom.open(); 41 | > 42 | await page.locator('input[name=\"username\"]').fill(testData.TC_LOGIN_004.username); | ^ 43 | await page.locator('input[name=\"password\"]').fill(testData.TC_LOGIN_004.password); 44 | await page.locator('button[type=\"submi",
+          "root_cause": "Generated selector input[name='username'] does not match inspected input names: login-button, password, user-name.",
+          "confidence": "High",
+          "recommended_action": "Generate locators from the inspected DOM and navigate to the page containing each field."
+        },
+        {
+          "tc_id": "TC_CHECKOUT_001",
+          "title": "TC_CHECKOUT_001 - Valid checkout information",
+          "classification": "Locator issue",
+          "observed_issue": "Test timeout of 30000ms exceeded. Error: locator.fill: Test timeout of 30000ms exceeded. Call log: - waiting for locator('input[name=\"firstName\"]') 51 | await pom.open(); 52 | > 53 | await page.locator('input[name=\"firstName\"]').fill(testData.TC_CHECKOUT_001.firstName); | ^ 54 | await page.locator('input[name=\"lastName\"]').fill(testData.TC_CHECKOUT_001.lastName); 55 | await page.locator('input[nam",
+          "root_cause": "Generated selector input[name='firstName'] does not match inspected input names: login-button, password, user-name.",
+          "confidence": "High",
+          "recommended_action": "Generate locators from the inspected DOM and navigate to the page containing each field."
+        },
+        {
+          "tc_id": "TC_CHECKOUT_002",
+          "title": "TC_CHECKOUT_002 - Invalid checkout information",
+          "classification": "Locator issue",
+          "observed_issue": "Test timeout of 30000ms exceeded. Error: locator.fill: Test timeout of 30000ms exceeded. Call log: - waiting for locator('input[name=\"firstName\"]') 63 | await pom.open(); 64 | > 65 | await page.locator('input[name=\"firstName\"]').fill(testData.TC_CHECKOUT_002.firstName); | ^ 66 | await page.locator('input[name=\"lastName\"]').fill(testData.TC_CHECKOUT_002.lastName); 67 | await page.locator('input[nam",
+          "root_cause": "Generated selector input[name='firstName'] does not match inspected input names: login-button, password, user-name.",
+          "confidence": "High",
+          "recommended_action": "Generate locators from the inspected DOM and navigate to the page containing each field."
+        },
+        {
+          "tc_id": "TC_CART_001",
+          "title": "TC_CART_001 - Adding a product to the cart",
+          "classification": "Locator issue",
+          "observed_issue": "Test timeout of 30000ms exceeded. Error: locator.fill: Test timeout of 30000ms exceeded. Call log: - waiting for locator('input[name=\"productId\"]') 75 | await pom.open(); 76 | > 77 | await page.locator('input[name=\"productId\"]').fill(testData.TC_CART_001.productId); | ^ 78 | await page.locator('button[type=\"submit\"]').click(); 79 | 80 | await expect(page.locator('table.cart-list')).toBeVisible(); ",
+          "root_cause": "Generated selector input[name='productId'] does not match inspected input names: login-button, password, user-name.",
+          "confidence": "High",
+          "recommended_action": "Generate locators from the inspected DOM and navigate to the page containing each field."
+        },
+        {
+          "tc_id": "TC_CART_002",
+          "title": "TC_CART_002 - Removing a product from the cart",
+          "classification": "Locator issue",
+          "observed_issue": "Test timeout of 30000ms exceeded. Error: locator.fill: Test timeout of 30000ms exceeded. Call log: - waiting for locator('input[name=\"productIdToRemove\"]') 85 | await pom.open(); 86 | > 87 | await page.locator('input[name=\"productIdToRemove\"]').fill(testData.TC_CART_002.productId); | ^ 88 | await page.locator('button[type=\"submit\"]').click(); 89 | 90 | await expect(page.locator('table.cart-list'))",
+          "root_cause": "Generated selector input[name='productIdToRemove'] does not match inspected input names: login-button, password, user-name.",
+          "confidence": "High",
+          "recommended_action": "Generate locators from the inspected DOM and navigate to the page containing each field."
+        }
+      ]
+    }
+  },
+  "workflow_evaluation": {
+    "test_case_quality": {
+      "notes": "8 cases were generated; runtime execution recorded 8 failures.",
+      "status": "incomplete"
+    },
+    "automation_quality": {
+      "notes": "TypeScript compilation passed, but generated selectors did not match inspected inputs: firstName, productId, productIdToRemove, username.",
+      "status": "incomplete"
+    },
+    "execution_quality": {
+      "notes": "Playwright recorded 0/8 passed, 8 failed, 0 skipped, and 0 flaky.",
+      "status": "completed"
+    },
+    "analysis_quality": {
+      "notes": "Failure rows and selector mismatch are derived from persisted Playwright outcomes and the inspected DOM.",
+      "status": "completed"
+    },
+    "workflow_quality": {
+      "notes": "All six workflow stages completed in sequence.",
+      "status": "completed",
+      "stages_completed": 6
+    },
+    "overall_assessment": "All 6 workflow stages completed and the QA report was generated. Playwright recorded 0/8 passed and 8 failed. The generated selectors firstName, productId, productIdToRemove, username are absent from the inspected inputs (login-button, password, user-name); no test pass is claimed."
+  },
+  "summary": {
+    "overall_status": "attention_required",
+    "key_findings": [
+      "0 of 8 tests passed (0.0%)",
+      "8 failed, 0 skipped, 0 flaky",
+      "8 test cases generated across 3 module(s)"
+    ]
+  },
+  "output_files": [
+    "test-cases/Login_WF_20261229_071652_C9C7_Test_Cases.md",
+    "test-scripts/pages/Login_WF_20261229_071652_C9C7Page.ts",
+    "test-scripts/test-data/login_wf_20261229_071652_c9c7Data.ts",
+    "test-scripts/ui/login_wf_20261229_071652_c9c7.spec.ts",
+    "test-results/QA_EXEC_20261229_002/execution.json",
+    "test-results/QA_EXEC_20261229_002/results.json",
+    "test-results/QA_EXEC_20261229_002/test-output/.last-run.json",
+    "test-results/QA_EXEC_20261229_002/playwright-report/index.html",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-3dc42-ing-a-product-from-the-cart/error-context.md",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-3dc42-ing-a-product-from-the-cart/trace.zip",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-70362-1---Valid-login-credentials/error-context.md",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-70362-1---Valid-login-credentials/trace.zip",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-a2389--Valid-checkout-information/error-context.md",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-a2389--Valid-checkout-information/trace.zip",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-b15c2-dding-a-product-to-the-cart/error-context.md",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-b15c2-dding-a-product-to-the-cart/trace.zip",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-c4b04-als-with-special-characters/error-context.md",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-c4b04-als-with-special-characters/trace.zip",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-e623c-nvalid-checkout-information/error-context.md",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-e623c-nvalid-checkout-information/trace.zip",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-fb12f-als-with-special-characters/error-context.md",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-fb12f-als-with-special-characters/trace.zip",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-fd5d3---Invalid-login-credentials/error-context.md",
+    "test-results/QA_EXEC_20261229_002/test-output/login_wf_20261229_071652_c-fd5d3---Invalid-login-credentials/trace.zip",
+    "reports/QA_EXEC_20261229_002_Test_Analysis_Report.md",
+    "reports/QA_EXEC_20261229_002_QA_Consolidated_Results.json",
+    "reports/QA_EXEC_20261229_002_QA_Consolidated_Report.md",
+    "reports/QA_Consolidated_Results.json",
+    "reports/QA_Consolidated_Report.md"
+  ]
+}

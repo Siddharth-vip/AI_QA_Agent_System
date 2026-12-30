@@ -1,0 +1,93 @@
+[
+  {
+    "tc_id": "TC_SHORTPAS_001",
+    "module": "Login",
+    "scenario": "Valid login credentials",
+    "description": "The user enters valid login credentials and clicks the login button. The application should display the inventory page.",
+    "preconditions": "The user is on the login page with valid credentials.",
+    "steps": "1. Enter valid username and password\n2. Click the login button",
+    "test_data": "Valid username, Valid password",
+    "expected_result": "The inventory page is displayed.",
+    "priority": "High",
+    "test_type": "Positive, Functional",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_SHORTPAS_002",
+    "module": "Login",
+    "scenario": "Invalid login credentials",
+    "description": "The user enters invalid login credentials and clicks the login button. The application should display an error message.",
+    "preconditions": "The user is on the login page with invalid credentials.",
+    "steps": "1. Enter invalid username and password\n2. Click the login button",
+    "test_data": "Invalid username, Invalid password",
+    "expected_result": "An error message is displayed.",
+    "priority": "High",
+    "test_type": "Negative, Validation",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_SHORTPAS_003",
+    "module": "Product Inventory",
+    "scenario": "Viewing product inventory",
+    "description": "The user views the product inventory after a successful login. The application should display the available products.",
+    "preconditions": "The user is logged in and on the inventory page.",
+    "steps": "1. Click the inventory button\n2. Verify the product list",
+    "test_data": "",
+    "expected_result": "The product list is displayed.",
+    "priority": "Medium",
+    "test_type": "Positive, Functional",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_SHORTPAS_004",
+    "module": "Shopping Cart",
+    "scenario": "Adding product to cart",
+    "description": "The user adds a product to the cart. The application should display the added product.",
+    "preconditions": "The user is logged in and on the cart page.",
+    "steps": "1. Click the add to cart button\n2. Verify the product is added",
+    "test_data": "Product ID",
+    "expected_result": "The product is added to the cart.",
+    "priority": "Medium",
+    "test_type": "Positive, Functional",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_SHORTPAS_005",
+    "module": "Shopping Cart",
+    "scenario": "Removing product from cart",
+    "description": "The user removes a product from the cart. The application should display the updated product list.",
+    "preconditions": "The user is logged in and on the cart page.",
+    "steps": "1. Click the remove button\n2. Verify the product is removed",
+    "test_data": "Product ID",
+    "expected_result": "The product is removed from the cart.",
+    "priority": "Medium",
+    "test_type": "Positive, Functional",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_SHORTPAS_006",
+    "module": "Checkout",
+    "scenario": "Validating checkout information",
+    "description": "The user validates their checkout information. The application should display a confirmation message.",
+    "preconditions": "The user is logged in and on the checkout page.",
+    "steps": "1. Enter first name, last name, and postal code\n2. Click the continue button",
+    "test_data": "First Name, Last Name, Postal Code",
+    "expected_result": "A confirmation message is displayed.",
+    "priority": "High",
+    "test_type": "Positive, Functional",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_SHORTPAS_007",
+    "module": "Checkout",
+    "scenario": "Invalid checkout information",
+    "description": "The user enters invalid checkout information. The application should display an error message.",
+    "preconditions": "The user is logged in and on the checkout page.",
+    "steps": "1. Enter invalid first name, last name, and postal code\n2. Click the continue button",
+    "test_data": "Invalid First Name, Invalid Last Name, Invalid Postal Code",
+    "expected_result": "An error message is displayed.",
+    "priority": "High",
+    "test_type": "Negative, Validation",
+    "source": "Requirement-based"
+  }
+]

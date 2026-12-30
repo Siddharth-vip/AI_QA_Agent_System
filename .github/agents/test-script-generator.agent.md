@@ -78,6 +78,28 @@ Use existing project dependencies wherever possible.
 
 Do not install additional dependencies without checking the existing package configuration.
 
+## Playwright API Boundary
+
+Generated TypeScript must use Playwright Test APIs only. Never emit WebdriverIO, Selenium WebDriver, Selenium `By.*` selectors, `$`/`$$` selector helpers, or APIs such as `waitForExist`, `waitForDisplayed`, `waitForEnabled`, `waitForClickable`, `setValue`, `addValue`, `clearValue`, `getText`, `getValue`, `isDisplayed`, `isExisting`, `findElement`, `findElements`, `sendKeys`, `selectByVisibleText`, or `moveTo`.
+
+`locator.waitFor()` returns `Promise<void>`. Do not chain `.not` or an assertion matcher onto it. For negative visibility assertions use `await expect(locator).not.toBeVisible()`; to wait for disappearance use `locator.waitFor({ state: 'hidden' })`.
+
+Use the matching Playwright behavior instead:
+
+| Intent | Playwright API |
+|---|---|
+| Wait for a locator to exist in the DOM | `locator.waitFor({ state: 'attached' })` |
+| Wait for a locator to be visible | `locator.waitFor({ state: 'visible' })` |
+| Assert that a locator is visible | `await expect(locator).toBeVisible()` |
+| Set or append input text | `locator.fill(value)` or `locator.pressSequentially(value)` |
+| Read text or input value | `locator.innerText()` or `locator.inputValue()` |
+| Check visibility | `locator.isVisible()` |
+| Locate child elements | `locator.locator(selector)` or `page.getByRole(...)` |
+| Select an option by visible label | `locator.selectOption({ label: value })` |
+| Hover or double click | `locator.hover()` or `locator.dblclick()` |
+
+Generated files must be checked for unsupported framework APIs before they are written and must pass `npx tsc --noEmit` before generation is reported as successful.
+
 # Supported Input Workflows
 
 The agent must support two independent input workflows.

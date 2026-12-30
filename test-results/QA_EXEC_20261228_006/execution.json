@@ -1,0 +1,8 @@
+{
+  "execution_id": "QA_EXEC_20261228_006",
+  "created_at": "2026-12-28T07:42:59.408Z",
+  "application_url": "https://www.saucedemo.com",
+  "test_scope": "login",
+  "status": "incomplete_reserved",
+  "completion_note": "Execution folder was reserved during Playwright configuration loading; no test results were produced."
+}

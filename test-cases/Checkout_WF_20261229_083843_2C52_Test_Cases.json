@@ -1,0 +1,93 @@
+[
+  {
+    "tc_id": "TC_CHECKOUT_001",
+    "module": "Checkout",
+    "scenario": "Valid login credentials",
+    "description": "The user logs in with valid credentials and navigates to the inventory page.",
+    "preconditions": "The user is registered and has valid login credentials.",
+    "steps": "1. Enter valid username and password.\n2. Click login button.\n3. Verify the inventory page is displayed.",
+    "test_data": "Valid username, valid password",
+    "expected_result": "The inventory page is displayed.",
+    "priority": "High",
+    "test_type": "Positive, Functional",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_CHECKOUT_002",
+    "module": "Checkout",
+    "scenario": "Invalid login credentials",
+    "description": "The user logs in with invalid credentials and verifies the error message.",
+    "preconditions": "The user is registered but has invalid login credentials.",
+    "steps": "1. Enter invalid username and password.\n2. Click login button.\n3. Verify the error message is displayed.",
+    "test_data": "Invalid username, invalid password",
+    "expected_result": "An error message is displayed.",
+    "priority": "High",
+    "test_type": "Negative, Validation",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_CHECKOUT_003",
+    "module": "Checkout",
+    "scenario": "Boundary Value: Valid login credentials with empty fields",
+    "description": "The user logs in with valid credentials and leaves some fields empty.",
+    "preconditions": "The user is registered and has valid login credentials.",
+    "steps": "1. Enter valid username and leave password field empty.\n2. Click login button.\n3. Verify the inventory page is displayed.",
+    "test_data": "Valid username, empty password",
+    "expected_result": "The inventory page is displayed.",
+    "priority": "Medium",
+    "test_type": "Boundary Value",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_CHECKOUT_004",
+    "module": "Checkout",
+    "scenario": "Boundary Value: Invalid login credentials with empty fields",
+    "description": "The user logs in with invalid credentials and leaves some fields empty.",
+    "preconditions": "The user is registered but has invalid login credentials.",
+    "steps": "1. Enter invalid username and leave password field empty.\n2. Click login button.\n3. Verify the error message is displayed.",
+    "test_data": "Invalid username, empty password",
+    "expected_result": "An error message is displayed.",
+    "priority": "Medium",
+    "test_type": "Boundary Value",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_CHECKOUT_005",
+    "module": "Checkout",
+    "scenario": "Validation: Required checkout fields",
+    "description": "The user attempts to complete the checkout without filling in required fields.",
+    "preconditions": "The user has valid login credentials and has added products to the cart.",
+    "steps": "1. Leave required fields empty.\n2. Click continue button.\n3. Verify the error message is displayed.",
+    "test_data": "Empty first name, empty last name, empty postal code",
+    "expected_result": "An error message is displayed.",
+    "priority": "High",
+    "test_type": "Validation",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_CHECKOUT_006",
+    "module": "Checkout",
+    "scenario": "Functional: Completing the order",
+    "description": "The user completes the checkout and verifies the order confirmation.",
+    "preconditions": "The user has valid login credentials and has added products to the cart.",
+    "steps": "1. Fill in required fields.\n2. Click complete order button.\n3. Verify the order confirmation is displayed.",
+    "test_data": "Valid first name, valid last name, valid postal code",
+    "expected_result": "The order confirmation is displayed.",
+    "priority": "High",
+    "test_type": "Functional",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_CHECKOUT_007",
+    "module": "Checkout",
+    "scenario": "Edge Case: No visible validation or error message for invalid login credentials",
+    "description": "The user logs in with invalid credentials and verifies if there is a visible validation or error message.",
+    "preconditions": "The user is registered but has invalid login credentials.",
+    "steps": "1. Enter invalid username and password.\n2. Click login button.\n3. Verify if there is a visible validation or error message.",
+    "test_data": "Invalid username, invalid password",
+    "expected_result": "No visible validation or error message.",
+    "priority": "Medium",
+    "test_type": "Edge Case",
+    "source": "Requirement-based"
+  }
+]

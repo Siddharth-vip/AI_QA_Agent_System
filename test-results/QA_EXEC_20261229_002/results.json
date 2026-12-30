@@ -1,0 +1,608 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "ui/login_wf_20261229_071652_c9c7.spec.ts"
+    ],
+    "configFile": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\playwright.config.ts",
+    "rootDir": "C:/TechNg/Projects/AI_QA_Agent_System/test-scripts/ui",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\verify-qa-execution.cjs",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 8
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/TechNg/Projects/AI_QA_Agent_System/test-results/QA_EXEC_20261229_002/test-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 8
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/TechNg/Projects/AI_QA_Agent_System/test-scripts/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 8
+        },
+        "name": "",
+        "testDir": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui",
+        "snapshotDir": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://www.saucedemo.com",
+          "browserName": "chromium",
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 9,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "login_wf_20261229_071652_c9c7.spec.ts",
+      "file": "login_wf_20261229_071652_c9c7.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC_LOGIN_001 - Valid login credentials",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30278,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts",
+                        "column": 48,
+                        "line": 9
+                      },
+                      "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"username\"]')\u001b[22m\n\n\n   7 |   await pom.open();\n   8 |\n>  9 |   await page.locator('input[name=\"username\"]').fill(testData.TC_LOGIN_001.username);\n     |                                                ^\n  10 |   await page.locator('input[name=\"password\"]').fill(testData.TC_LOGIN_001.password);\n  11 |   await page.locator('button[type=\"submit\"]').click();\n  12 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts:9:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T08:11:41.525Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-70362-1---Valid-login-credentials\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-70362-1---Valid-login-credentials\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3629cc24a07d1b71cf74-e46b252f820cac64d02b",
+          "file": "login_wf_20261229_071652_c9c7.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_002 - Invalid login credentials",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "timedOut",
+                  "duration": 30339,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts",
+                        "column": 48,
+                        "line": 20
+                      },
+                      "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"username\"]')\u001b[22m\n\n\n  18 |   await pom.open();\n  19 |\n> 20 |   await page.locator('input[name=\"username\"]').fill(testData.TC_LOGIN_002.username);\n     |                                                ^\n  21 |   await page.locator('input[name=\"password\"]').fill(testData.TC_LOGIN_002.password);\n  22 |   await page.locator('button[type=\"submit\"]').click();\n  23 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts:20:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T08:11:41.873Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-fd5d3---Invalid-login-credentials\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-fd5d3---Invalid-login-credentials\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3629cc24a07d1b71cf74-6d639ad38765520ee8a4",
+          "file": "login_wf_20261229_071652_c9c7.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_003 - Valid login credentials with special characters",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "timedOut",
+                  "duration": 30339,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts",
+                        "column": 48,
+                        "line": 31
+                      },
+                      "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"username\"]')\u001b[22m\n\n\n  29 |   await pom.open();\n  30 |\n> 31 |   await page.locator('input[name=\"username\"]').fill(testData.TC_LOGIN_003.username);\n     |                                                ^\n  32 |   await page.locator('input[name=\"password\"]').fill(testData.TC_LOGIN_003.password);\n  33 |   await page.locator('button[type=\"submit\"]').click();\n  34 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts:31:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T08:11:41.951Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-fb12f-als-with-special-characters\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-fb12f-als-with-special-characters\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3629cc24a07d1b71cf74-553668ce43cf89a285c6",
+          "file": "login_wf_20261229_071652_c9c7.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "TC_LOGIN_004 - Invalid login credentials with special characters",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "timedOut",
+                  "duration": 30244,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts",
+                        "column": 48,
+                        "line": 42
+                      },
+                      "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"username\"]')\u001b[22m\n\n\n  40 |   await pom.open();\n  41 |\n> 42 |   await page.locator('input[name=\"username\"]').fill(testData.TC_LOGIN_004.username);\n     |                                                ^\n  43 |   await page.locator('input[name=\"password\"]').fill(testData.TC_LOGIN_004.password);\n  44 |   await page.locator('button[type=\"submit\"]').click();\n  45 |\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts:42:48"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T08:11:41.500Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-c4b04-als-with-special-characters\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-c4b04-als-with-special-characters\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3629cc24a07d1b71cf74-01e3ea1f69b68d7e17bb",
+          "file": "login_wf_20261229_071652_c9c7.spec.ts",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "TC_CHECKOUT_001 - Valid checkout information",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 4,
+                  "status": "timedOut",
+                  "duration": 30297,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts",
+                        "column": 49,
+                        "line": 53
+                      },
+                      "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"firstName\"]')\u001b[22m\n\n\n  51 |   await pom.open();\n  52 |\n> 53 |   await page.locator('input[name=\"firstName\"]').fill(testData.TC_CHECKOUT_001.firstName);\n     |                                                 ^\n  54 |   await page.locator('input[name=\"lastName\"]').fill(testData.TC_CHECKOUT_001.lastName);\n  55 |   await page.locator('input[name=\"postalCode\"]').fill(testData.TC_CHECKOUT_001.postalCode);\n  56 |   await page.locator('button[type=\"submit\"]').click();\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts:53:49"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T08:11:41.953Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-a2389--Valid-checkout-information\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-a2389--Valid-checkout-information\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3629cc24a07d1b71cf74-e11d44714a88d2ac00f6",
+          "file": "login_wf_20261229_071652_c9c7.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "TC_CHECKOUT_002 - Invalid checkout information",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 5,
+                  "status": "timedOut",
+                  "duration": 30288,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts",
+                        "column": 49,
+                        "line": 65
+                      },
+                      "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"firstName\"]')\u001b[22m\n\n\n  63 |   await pom.open();\n  64 |\n> 65 |   await page.locator('input[name=\"firstName\"]').fill(testData.TC_CHECKOUT_002.firstName);\n     |                                                 ^\n  66 |   await page.locator('input[name=\"lastName\"]').fill(testData.TC_CHECKOUT_002.lastName);\n  67 |   await page.locator('input[name=\"postalCode\"]').fill(testData.TC_CHECKOUT_002.postalCode);\n  68 |   await page.locator('button[type=\"submit\"]').click();\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts:65:49"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T08:11:41.511Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-e623c-nvalid-checkout-information\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-e623c-nvalid-checkout-information\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3629cc24a07d1b71cf74-924c8d867ac36a7fe4d8",
+          "file": "login_wf_20261229_071652_c9c7.spec.ts",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "TC_CART_001 - Adding a product to the cart",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 6,
+                  "status": "timedOut",
+                  "duration": 30242,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts",
+                        "column": 49,
+                        "line": 77
+                      },
+                      "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"productId\"]')\u001b[22m\n\n\n  75 |   await pom.open();\n  76 |\n> 77 |   await page.locator('input[name=\"productId\"]').fill(testData.TC_CART_001.productId);\n     |                                                 ^\n  78 |   await page.locator('button[type=\"submit\"]').click();\n  79 |\n  80 |   await expect(page.locator('table.cart-list')).toBeVisible();\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts:77:49"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T08:11:41.423Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-b15c2-dding-a-product-to-the-cart\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-b15c2-dding-a-product-to-the-cart\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3629cc24a07d1b71cf74-bf13763d27bedaec2b1b",
+          "file": "login_wf_20261229_071652_c9c7.spec.ts",
+          "line": 73,
+          "column": 1
+        },
+        {
+          "title": "TC_CART_002 - Removing a product from the cart",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 7,
+                  "status": "timedOut",
+                  "duration": 30280,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts",
+                        "column": 57,
+                        "line": 87
+                      },
+                      "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[name=\"productIdToRemove\"]')\u001b[22m\n\n\n  85 |   await pom.open();\n  86 |\n> 87 |   await page.locator('input[name=\"productIdToRemove\"]').fill(testData.TC_CART_002.productId);\n     |                                                         ^\n  88 |   await page.locator('button[type=\"submit\"]').click();\n  89 |\n  90 |   await expect(page.locator('table.cart-list')).not.toBeVisible();\n    at C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-scripts\\ui\\login_wf_20261229_071652_c9c7.spec.ts:87:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T08:11:41.922Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-3dc42-ing-a-product-from-the-cart\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\TechNg\\Projects\\AI_QA_Agent_System\\test-results\\QA_EXEC_20261229_002\\test-output\\login_wf_20261229_071652_c-3dc42-ing-a-product-from-the-cart\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3629cc24a07d1b71cf74-0bf8a88f72e1114bac9c",
+          "file": "login_wf_20261229_071652_c9c7.spec.ts",
+          "line": 83,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T08:11:39.523Z",
+    "duration": 33759.114,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

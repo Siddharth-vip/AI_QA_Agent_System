@@ -1,0 +1,9 @@
+{
+  "execution_id": "QA_EXEC_20261230_001",
+  "created_at": "2026-12-30T05:34:17.189Z",
+  "application_url": "https://www.saucedemo.com",
+  "test_scope": "ui/login_wf_20261230_051810_db2f.spec.ts",
+  "status": "failed",
+  "finished_at": "2026-12-30T05:34:49.523Z",
+  "exit_code": 1
+}

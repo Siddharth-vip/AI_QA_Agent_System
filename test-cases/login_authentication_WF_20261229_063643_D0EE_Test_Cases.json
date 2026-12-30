@@ -1,0 +1,80 @@
+[
+  {
+    "tc_id": "TC_LOGIN_AU_001",
+    "module": "Login Authentication",
+    "scenario": "Accessing the login page at the application root URL",
+    "description": "Verify that users can access the login page at the application root URL.",
+    "preconditions": "The application is launched and the user is not logged in.",
+    "steps": "1. Launch the application and navigate to the login page.\n2. Verify that the login page is displayed at the application root URL.",
+    "test_data": "Application root URL",
+    "expected_result": "The login page is displayed at the application root URL.",
+    "priority": "High",
+    "test_type": "Positive, Functional",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_LOGIN_AU_002",
+    "module": "Login Authentication",
+    "scenario": "Valid login credentials",
+    "description": "Verify that a valid user can log in with the correct credentials.",
+    "preconditions": "The application is launched and the user has valid credentials.",
+    "steps": "1. Enter the valid username and password.\n2. Click the login button.\n3. Verify that the user is logged in and navigated to /inventory.html.",
+    "test_data": "Valid username, Valid password",
+    "expected_result": "The user is logged in and navigated to /inventory.html.",
+    "priority": "High",
+    "test_type": "Positive, Functional",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_LOGIN_AU_003",
+    "module": "Login Authentication",
+    "scenario": "Invalid login credentials",
+    "description": "Verify that invalid login credentials display a mismatch error message.",
+    "preconditions": "The application is launched and the user has invalid credentials.",
+    "steps": "1. Enter the invalid username and password.\n2. Click the login button.\n3. Verify that the user is not logged in and an error message is displayed.",
+    "test_data": "Invalid username, Invalid password",
+    "expected_result": "A mismatch error message is displayed.",
+    "priority": "Medium",
+    "test_type": "Negative, Validation",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_LOGIN_AU_004",
+    "module": "Login Authentication",
+    "scenario": "Empty username",
+    "description": "Verify that an empty username displays a validation error.",
+    "preconditions": "The application is launched and the user has an empty username.",
+    "steps": "1. Enter an empty username.\n2. Click the login button.\n3. Verify that a validation error is displayed.",
+    "test_data": "Empty username",
+    "expected_result": "A validation error is displayed.",
+    "priority": "Medium",
+    "test_type": "Boundary Value, Validation",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_LOGIN_AU_005",
+    "module": "Login Authentication",
+    "scenario": "Empty password",
+    "description": "Verify that an empty password displays a validation error.",
+    "preconditions": "The application is launched and the user has an empty password.",
+    "steps": "1. Enter an empty password.\n2. Click the login button.\n3. Verify that a validation error is displayed.",
+    "test_data": "Empty password",
+    "expected_result": "A validation error is displayed.",
+    "priority": "Medium",
+    "test_type": "Boundary Value, Validation",
+    "source": "Requirement-based"
+  },
+  {
+    "tc_id": "TC_LOGIN_AU_006",
+    "module": "Login Authentication",
+    "scenario": "Locked out user",
+    "description": "Verify that a locked out user is rejected with an error message.",
+    "preconditions": "The application is launched and the user is locked out.",
+    "steps": "1. Enter the locked out user's username and password.\n2. Click the login button.\n3. Verify that an error message is displayed stating the user is locked out.",
+    "test_data": "Locked out user's username, Locked out user's password",
+    "expected_result": "An error message is displayed stating the user is locked out.",
+    "priority": "Medium",
+    "test_type": "Negative, Functional",
+    "source": "Requirement-based"
+  }
+]

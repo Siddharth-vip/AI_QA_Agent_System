@@ -2,8 +2,9 @@
   "name": "saucedemo-login-tests",
   "private": true,
   "scripts": {
-    "test": "playwright test",
-    "test:headed": "playwright test --headed"
+    "test": "node run-qa-execution.cjs",
+    "test:login": "node run-qa-execution.cjs ui/login.spec.ts",
+    "test:headed": "node run-qa-execution.cjs --headed"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",

@@ -1,0 +1,80 @@
+[
+  {
+    "tc_id": "TC_LOGIN_001",
+    "module": "Login",
+    "scenario": "Accessing the login page",
+    "description": "Verify that the login page can be accessed at the application root URL.",
+    "preconditions": "The application is launched and the user is not logged in.",
+    "steps": "1. Launch the application and navigate to the login page.\n2. Verify that the login page is displayed.",
+    "test_data": "Application root URL",
+    "expected_result": "The login page is displayed.",
+    "priority": "High",
+    "test_type": "Positive, Functional",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_002",
+    "module": "Login",
+    "scenario": "Valid login credentials",
+    "description": "Verify that a valid user can log in with the correct credentials.",
+    "preconditions": "The application is launched and the user is not logged in.",
+    "steps": "1. Enter the valid username and password.\n2. Click the login button.\n3. Verify that the user is logged in and navigated to /inventory.html.",
+    "test_data": "standard_user, secret_sauce",
+    "expected_result": "The user is logged in and navigated to /inventory.html.",
+    "priority": "High",
+    "test_type": "Positive, Functional",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_003",
+    "module": "Login",
+    "scenario": "Invalid login credentials",
+    "description": "Verify that an invalid user is rejected with an error message.",
+    "preconditions": "The application is launched and the user is not logged in.",
+    "steps": "1. Enter the invalid username and password.\n2. Click the login button.\n3. Verify that the user is rejected with an error message.",
+    "test_data": "invalid_user, secret_sauce",
+    "expected_result": "The user is rejected with an error message.",
+    "priority": "Medium",
+    "test_type": "Negative, Validation",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_004",
+    "module": "Login",
+    "scenario": "Empty username",
+    "description": "Verify that an empty username displays a validation error.",
+    "preconditions": "The application is launched and the user is not logged in.",
+    "steps": "1. Enter an empty username and password.\n2. Click the login button.\n3. Verify that a validation error is displayed.",
+    "test_data": "",
+    "expected_result": "A validation error is displayed.",
+    "priority": "Medium",
+    "test_type": "Boundary Value, Validation",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_005",
+    "module": "Login",
+    "scenario": "Empty password",
+    "description": "Verify that an empty password displays a validation error.",
+    "preconditions": "The application is launched and the user is not logged in.",
+    "steps": "1. Enter a valid username and an empty password.\n2. Click the login button.\n3. Verify that a validation error is displayed.",
+    "test_data": "standard_user, ",
+    "expected_result": "A validation error is displayed.",
+    "priority": "Medium",
+    "test_type": "Boundary Value, Validation",
+    "source": "Both"
+  },
+  {
+    "tc_id": "TC_LOGIN_006",
+    "module": "Login",
+    "scenario": "Locked out user",
+    "description": "Verify that a locked out user is rejected with an error message.",
+    "preconditions": "The application is launched and the user is not logged in.",
+    "steps": "1. Enter the locked out user's username and password.\n2. Click the login button.\n3. Verify that the user is rejected with an error message.",
+    "test_data": "locked_out_user, secret_sauce",
+    "expected_result": "The user is rejected with an error message.",
+    "priority": "Medium",
+    "test_type": "Negative, Validation",
+    "source": "Both"
+  }
+]

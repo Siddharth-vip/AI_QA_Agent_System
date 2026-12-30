@@ -1,0 +1,7 @@
+{
+  "chat.agentFilesLocations": {
+    ".github/agents": true,
+    ".claude/agents": true
+  },
+  "chat.customAgentInSubagent.enabled": true
+}
